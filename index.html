@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6c4cff" />
+  <title>Club Clash — Instant Trivia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <nav class="nav">
+      <a class="brand" href="#"><span class="brand-mark">C</span> CLUB CLASH</a>
+      <button class="icon-button" id="soundToggle" aria-label="Toggle sound">♪</button>
+    </nav>
+
+    <section class="hero" id="setupScreen">
+      <div class="eyebrow"><span></span> LIVE CLUB TRIVIA</div>
+      <h1>Think fast.<br><em>Clash together.</em></h1>
+      <p class="lede">Create a custom quiz in seconds and challenge your club. No sign-up. No waiting.</p>
+
+      <div class="setup-card">
+        <label for="topic">Choose a topic</label>
+        <div class="topic-row">
+          <input id="topic" value="Pop Culture" maxlength="40" placeholder="Try Space, Sports, Science..." />
+          <button class="shuffle" id="randomTopic" aria-label="Random topic">✦</button>
+        </div>
+
+        <div class="option-row">
+          <div>
+            <span class="option-label">PLAYERS</span>
+            <div class="segmented" id="players">
+              <button class="active" data-count="1">Solo</button>
+              <button data-count="2">2</button>
+              <button data-count="3">3</button>
+              <button data-count="4">4</button>
+            </div>
+          </div>
+          <div>
+            <span class="option-label">ROUND</span>
+            <div class="segmented" id="roundCount">
+              <button class="active" data-count="5">5</button>
+              <button data-count="10">10</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="play-button" id="startGame"><span>START CLASH</span><b>→</b></button>
+      </div>
+
+      <div class="quick-topics">
+        <span>POPULAR</span>
+        <button data-topic="Pop Culture">Pop Culture</button>
+        <button data-topic="Sports">Sports</button>
+        <button data-topic="Science">Science</button>
+        <button data-topic="Gaming">Gaming</button>
+      </div>
+    </section>
+
+    <section class="game hidden" id="gameScreen">
+      <div class="game-header">
+        <button class="back-button" id="quitGame">×</button>
+        <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+        <div class="counter" id="counter">1 / 5</div>
+      </div>
+
+      <div class="question-area">
+        <div class="topic-pill" id="gameTopic">POP CULTURE</div>
+        <h2 id="question">Question goes here?</h2>
+        <div class="answers" id="answers"></div>
+        <div class="timer-track"><div class="timer" id="timer"></div></div>
+      </div>
+
+      <div class="player-bar" id="playerBar"></div>
+    </section>
+
+    <section class="results hidden" id="resultsScreen">
+      <div class="confetti" id="confetti"></div>
+      <div class="trophy">🏆</div>
+      <div class="eyebrow"><span></span> CLASH COMPLETE</div>
+      <h1 id="winnerTitle">You win!</h1>
+      <p id="winnerSubtitle">A legendary display of trivia.</p>
+      <div class="podium" id="podium"></div>
+      <button class="play-button" id="playAgain"><span>PLAY AGAIN</span><b>↻</b></button>
+      <button class="text-button" id="changeTopic">Choose another topic</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
